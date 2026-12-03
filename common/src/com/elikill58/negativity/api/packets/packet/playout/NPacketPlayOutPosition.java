@@ -3,6 +3,7 @@ package com.elikill58.negativity.api.packets.packet.playout;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.elikill58.negativity.api.location.Vector;
 import com.elikill58.negativity.api.packets.LocatedPacket;
 import com.elikill58.negativity.api.packets.PacketType;
 import com.elikill58.negativity.api.packets.nms.PacketSerializer;
@@ -20,6 +21,10 @@ public class NPacketPlayOutPosition implements NPacketPlayOut, LocatedPacket {
 	 */
 	public double x, y, z;
 	public float yaw, pitch;
+	/**
+	 * Since 1.21.2: velocity given to the player. Can be relative according to {@link #flags}
+	 */
+	public Vector velocity;
 	public List<EnumPlayerTeleportFlags> flags;
 	/**
 	 * Since 1.17 until 1.19.3
@@ -32,6 +37,17 @@ public class NPacketPlayOutPosition implements NPacketPlayOut, LocatedPacket {
 
 	@Override
 	public void read(PacketSerializer serializer, Version version) {
+		if (version.isNewerOrEquals(Version.V1_21_3)) {
+			this.teleportId = serializer.readVarInt();
+			this.x = serializer.readDouble();
+			this.y = serializer.readDouble();
+			this.z = serializer.readDouble();
+			this.velocity = serializer.readDoubleVector();
+			this.yaw = serializer.readFloat();
+			this.pitch = serializer.readFloat();
+			this.flags = EnumPlayerTeleportFlags.get(serializer.readInt());
+			return;
+		}
 		this.x = serializer.readDouble();
 		this.y = serializer.readDouble();
 		this.z = serializer.readDouble();
@@ -67,7 +83,11 @@ public class NPacketPlayOutPosition implements NPacketPlayOut, LocatedPacket {
 
 	public enum EnumPlayerTeleportFlags {
 		
-		X, Y, Z, Y_ROT, X_ROT;
+		X, Y, Z, Y_ROT, X_ROT,
+		/**
+		 * Since 1.21.2
+		 */
+		DELTA_X, DELTA_Y, DELTA_Z, ROTATE_DELTA;
 
 		private int charge() {
 			return 1 << ordinal();

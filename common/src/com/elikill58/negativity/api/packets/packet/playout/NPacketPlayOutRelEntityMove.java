@@ -10,6 +10,10 @@ public class NPacketPlayOutRelEntityMove extends NPacketPlayOutEntity {
 	@Override
 	public void read(PacketSerializer serializer, Version version) {
 		super.read(serializer, version);
+		if(version.isNewerOrEquals(Version.V26_3)) {
+			readSteppedDelta(serializer);
+			return;
+		}
 		if(version.isNewerOrEquals(Version.V1_9)) {
 			this.deltaX = ((double) serializer.readShort()) / 4096;
 			this.deltaY = ((double) serializer.readShort()) / 4096;

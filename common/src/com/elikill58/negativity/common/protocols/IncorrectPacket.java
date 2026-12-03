@@ -40,7 +40,7 @@ public class IncorrectPacket extends Cheat {
 			LocatedPacket lp = (LocatedPacket) packet;
 			if (!lp.hasLocation())
 				return;
-			if (packet instanceof NPacketPlayInBlockDig && !((NPacketPlayInBlockDig) packet).action.equals(DigAction.START_DIGGING)) // block dig but not good action
+			if (packet instanceof NPacketPlayInBlockDig && ((NPacketPlayInBlockDig) packet).action != DigAction.START_DIGGING) // block dig but not good action
 				return;
 			Player p = e.getPlayer();
 			Location loc = p.getLocation();

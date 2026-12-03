@@ -5,7 +5,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import java.util.Map.Entry;
+import java.util.concurrent.Callable;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 
@@ -40,6 +40,11 @@ public abstract class NamedVersion {
 	protected final Int2ObjectMap<EntityType> entityTypes = new Int2ObjectOpenHashMap<>();
 	protected final Int2ObjectMap<Material> materials = new Int2ObjectOpenHashMap<>();
 	protected final Int2ObjectMap<String> materialNameEntities = new Int2ObjectOpenHashMap<>();
+	/**
+	 * Client packets built from their ID instead of their {@link PacketType}: the ID alone gives an
+	 * information that the decoded packet carries as a field. See {@link #decodeAs(PacketType.Client, Callable)}
+	 */
+	protected final Int2ObjectMap<Callable<NPacket>> playInCreators = new Int2ObjectOpenHashMap<>();
 	protected String name;
 
 	public NamedVersion(String name) {
@@ -108,10 +113,25 @@ public abstract class NamedVersion {
 	}
 
 	/**
+	 * Decode the client packet registered with the given type as another packet.<br>
+	 * Used when a version split a packet: the new packet is decoded as the historical one, so checks
+	 * get the same packet for all versions.<br>
+	 * Must be called after {@link #playIn} is filled.
+	 *
+	 * @param type    the type registered in {@link #playIn}
+	 * @param creator create the packet that will read the content
+	 */
+	protected void decodeAs(PacketType.Client type, Callable<NPacket> creator) {
+		for (Int2ObjectMap.Entry<PacketType.Client> entry : playIn.int2ObjectEntrySet())
+			if (entry.getValue() == type)
+				playInCreators.put(entry.getIntKey(), creator);
+	}
+
+	/**
 	 * Create packet with given ID for the given direction.
 	 * <p>
 	 * Return unset packet if not found
-	 * 
+	 *
 	 * @param dir      direction of packet (for example: server to client)
 	 * @param packetId the ID of the packet
 	 * @return new created packet
@@ -119,6 +139,14 @@ public abstract class NamedVersion {
 	public NPacket getPacket(PacketDirection dir, int packetId) {
 		switch (dir) {
 		case CLIENT_TO_SERVER:
+			Callable<NPacket> creator = playInCreators.get(packetId);
+			if (creator != null) {
+				try {
+					return creator.call();
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
 			return createPacket(dir, packetId, playIn);
 		case SERVER_TO_CLIENT:
 			return createPacket(dir, packetId, playOut);
@@ -165,11 +193,9 @@ public abstract class NamedVersion {
 	 */
 	public int getPacketId(PacketType type) {
 		for (Int2ObjectMap<? extends PacketType> types : Arrays.asList(playIn, playOut, handshake, login, status)) {
-			if (types.containsValue(type))
-				continue;
-			for (Entry<Integer, ? extends PacketType> entries : types.int2ObjectEntrySet()) {
-				if (entries.getValue() == type) {
-					return entries.getKey();
+			for (Int2ObjectMap.Entry<? extends PacketType> entry : types.int2ObjectEntrySet()) {
+				if (entry.getValue() == type) {
+					return entry.getIntKey();
 				}
 			}
 		}

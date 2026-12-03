@@ -13,7 +13,14 @@ import com.elikill58.negativity.universal.Version;
 
 public class NPacketPlayOutExplosion implements NPacketPlayOut, LocatedPacket {
 
+	/**
+	 * Strength is the power of the explosion until 1.21.1, and its radius since 1.21.9.<br>
+	 * It's not sent between 1.21.2 and 1.21.8.
+	 */
 	public double x, y, z, strength;
+	/**
+	 * Knockback applied to the player. It's a zero vector when the explosion doesn't move the player.
+	 */
 	public Vector vec;
 
 	public NPacketPlayOutExplosion() {
@@ -31,11 +38,14 @@ public class NPacketPlayOutExplosion implements NPacketPlayOut, LocatedPacket {
 			this.y = serializer.readFloat();
 			this.z = serializer.readFloat();
 		}
-		if(version.isNewerOrEquals(Version.V1_21_8)) {
-			this.vec = serializer.readDoubleVector();
-			// serializer.readVarInt(); // particle ID
-			// then particle data
-			// final particle sound
+		if (version.isNewerOrEquals(Version.V1_21_3)) {
+			if (version.isNewerOrEquals(Version.V1_21_10)) {
+				this.strength = serializer.readFloat(); // radius
+				serializer.readInt(); // amount of destroyed blocks
+			}
+			// the knockback is optional since 1.21.2
+			this.vec = serializer.readBoolean() ? serializer.readDoubleVector() : new Vector(0, 0, 0);
+			// then particle, sound and (since 1.21.9) block particles
 		} else {
 			this.strength = serializer.readFloat();
 			int i = serializer.readVarInt();

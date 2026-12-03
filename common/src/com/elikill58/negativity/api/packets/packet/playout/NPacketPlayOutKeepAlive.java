@@ -15,7 +15,12 @@ public class NPacketPlayOutKeepAlive implements NPacketPlayOut {
 
 	@Override
 	public void read(PacketSerializer serializer, Version version) {
-		this.time = serializer.readVarInt();
+		// It's a long since 1.12.2. The 1.12.2 table is also the one of 1.12.1 which was still sending a var int:
+		// a var int is 5 bytes at most, so the size is enough to know which one it is.
+		if (version.isNewerThan(Version.V1_12_2) || (version == Version.V1_12_2 && serializer.readableBytes() >= Long.BYTES))
+			this.time = serializer.readLong();
+		else
+			this.time = serializer.readVarInt();
 	}
 	
 	@Override

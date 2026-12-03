@@ -75,6 +75,12 @@ public class MinestomPlayPackets {
 	            n.teleportId = p.teleportId();
 	            return n;
 	        });
+	        entry(ClientAttackPacket.class, (p) -> { // since 26.1, was an action of the interact packet before
+	            NPacketPlayInUseEntity n = new NPacketPlayInUseEntity();
+	            n.entityId = p.targetId();
+	            n.action = NPacketPlayInUseEntity.EnumEntityUseAction.ATTACK;
+	            return n;
+	        });
 	        entry(ClientQueryBlockNbtPacket.class);
 	        entry(ClientSelectBundleItemPacket.class);
 	        entry(ClientChangeDifficultyPacket.class);
@@ -349,8 +355,7 @@ public class MinestomPlayPackets {
                 n.x = p.center().x();
                 n.y = p.center().y();
                 n.z = p.center().z();
-                if (p.playerKnockback() != null)
-                    n.vec = new Vector(p.playerKnockback().x(), p.playerKnockback().y(), p.playerKnockback().z());
+                n.vec = p.playerKnockback() == null ? new Vector(0, 0, 0) : new Vector(p.playerKnockback().x(), p.playerKnockback().y(), p.playerKnockback().z());
                 return n;
             });
             entry(UnloadChunkPacket.class, (p) -> {

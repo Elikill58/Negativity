@@ -77,6 +77,30 @@ public class VersionTest {
 	}
 
 	@Test
+	public void testVersion26() {
+		// protocol numbers come from the version.json of the official server jars
+		assertEquals(Version.V1_21_11, Version.getVersionByProtocolID(774));
+		assertEquals(Version.V26_1, Version.getVersionByProtocolID(775));
+		assertEquals(Version.V26_2, Version.getVersionByProtocolID(776));
+		assertEquals(Version.V26_3, Version.getVersionByProtocolID(777));
+		assertEquals(Version.HIGHER, Version.getVersionByProtocolID(778));
+
+		assertEquals(Version.V26_1, Version.getVersionByName("26.1"));
+		assertEquals(Version.V26_1, Version.getVersionByName("26.1.2"));
+		assertEquals(Version.V26_2, Version.getVersionByName("26.2"));
+		assertEquals(Version.V26_3, Version.getVersionByName("26.3"));
+		assertEquals(Version.V26_1, Version.getVersionByName("v26_1"));
+		assertEquals(Version.V1_21_11, Version.getVersionByName("1.21.11"));
+
+		// year versions are newer than all 1.x, and older than the unknown newer one
+		assertTrue(Version.V26_1.isNewerThan(Version.V1_21_11));
+		assertTrue(Version.V26_2.isNewerThan(Version.V26_1));
+		assertTrue(Version.V26_3.isNewerThan(Version.V26_2));
+		assertTrue(Version.HIGHER.isNewerThan(Version.V26_3));
+		assertTrue(Version.V26_1.isNewerOrEquals(Version.V1_8));
+	}
+
+	@Test
 	public void testGetVersionByProtocolIDBounds() {
 		assertEquals(Version.LOWER, Version.getVersionByProtocolID(0));
 		assertEquals(Version.LOWER, Version.getVersionByProtocolID(5));

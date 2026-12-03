@@ -40,11 +40,11 @@ public class AutoClick extends Cheat {
 			np.entityClick++;
 		} else if (type.equals(PacketType.Client.BLOCK_DIG)) {
 			NPacketPlayInBlockDig dig = (NPacketPlayInBlockDig) e.getPacket();
-			if (dig.action.equals(DigAction.START_DIGGING))
+			if (dig.action == DigAction.START_DIGGING)
 				np.leftBlockClick++;
-			else if (dig.action.equals(DigAction.CANCEL_DIGGING))
+			else if (dig.action == DigAction.CANCEL_DIGGING)
 				np.leftCancelled++;
-			else if (dig.action.equals(DigAction.FINISHED_DIGGING))
+			else if (dig.action == DigAction.FINISHED_DIGGING)
 				np.leftFinished++;
 		} else if (type.equals(PacketType.Client.BLOCK_PLACE)) {
 			np.rightBlockClick++;

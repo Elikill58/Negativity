@@ -38,7 +38,11 @@ public enum Version {
 	V1_21_8("1.21.8", 21.08, Version1_21_08::new, 772),
 	V1_21_10("1.21.10", 21.10, Version1_21_11::new, 773),
 	V1_21_11("1.21.11", 21.11, Version1_21_11::new, 774),
-	HIGHER("higher", 42, VersionUnknown::new, 775, 1000);
+	// Since 2026 the game is versioned by year: 26.1 follows 1.21.11.
+	V26_1("26.1", 26.1, Version26_1::new, 775), // also 26.1.1 and 26.1.2
+	V26_2("26.2", 26.2, Version26_2::new, 776),
+	V26_3("26.3", 26.3, Version26_3::new, 777),
+	HIGHER("higher", 42, VersionUnknown::new, 778, 1000);
 
 	private final double power;
 	private final int firstProtocolNumber, lastProtocolNumber;

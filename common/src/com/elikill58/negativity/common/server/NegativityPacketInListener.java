@@ -51,7 +51,7 @@ public class NegativityPacketInListener implements Listeners {
 		} else if (type == PacketType.Client.USE_ENTITY) {
 			np.isAttacking = true;
 			NPacketPlayInUseEntity useEntityPacket = (NPacketPlayInUseEntity) packet;
-			if (useEntityPacket.action.equals(EnumEntityUseAction.ATTACK)) {
+			if (useEntityPacket.action == EnumEntityUseAction.ATTACK) {
 				p.getWorld().getEntityById(useEntityPacket.entityId).ifPresent(entity -> {
 					PlayerDamageEntityEvent event = new PlayerDamageEntityEvent(p, entity, false);
 					EventManager.callEvent(event);

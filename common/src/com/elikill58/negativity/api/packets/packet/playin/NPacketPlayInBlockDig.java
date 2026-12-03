@@ -20,7 +20,7 @@ public class NPacketPlayInBlockDig implements NPacketPlayIn, LocatedPacket {
 	
 	@Override
 	public void read(PacketSerializer serializer, Version version) {
-		this.action = serializer.getEnum(DigAction.class);
+		this.action = version.isNewerOrEquals(Version.V26_3) ? DigAction.getById26_3(serializer.readVarInt()) : serializer.getEnum(DigAction.class);
 		this.pos = serializer.readBlockPosition(version);
 		this.face = BlockFace.getById(serializer.readUnsignedByte());
 	}
@@ -73,7 +73,32 @@ public class NPacketPlayInBlockDig implements NPacketPlayIn, LocatedPacket {
 		/**
 		 * Action when item is swipped between two item
 		 */
-		SWAP_ITEM;
-		
+		SWAP_ITEM,
+
+		/**
+		 * Stab attack, with a spear for example
+		 */
+		STAB,
+
+		/**
+		 * Since MC 26.3 - The player keeps digging the same block, but from another face
+		 */
+		CHANGE_DIRECTION;
+
+		/**
+		 * Order of actions since MC 26.3: the direction change is sent just after the start.<br>
+		 * Before, the ID of an action is its ordinal.
+		 */
+		private static final DigAction[] ORDER_26_3 = { START_DIGGING, CHANGE_DIRECTION, CANCEL_DIGGING, FINISHED_DIGGING, DROP_ITEM_STACK, DROP_ITEM, FINISH_ACTION, SWAP_ITEM, STAB };
+
+		/**
+		 * Get the action sent by MC 26.3 and more
+		 * 
+		 * @param id the ID of the action
+		 * @return the action or null if the ID is unknown
+		 */
+		public static DigAction getById26_3(int id) {
+			return id >= 0 && id < ORDER_26_3.length ? ORDER_26_3[id] : null;
+		}
 	}
 }

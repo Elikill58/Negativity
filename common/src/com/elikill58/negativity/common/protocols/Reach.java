@@ -49,7 +49,7 @@ public class Reach extends Cheat {
 
 		if (packet instanceof NPacketPlayInUseEntity) {
 			NPacketPlayInUseEntity useEntity = (NPacketPlayInUseEntity) packet;
-			if (!useEntity.action.equals(NPacketPlayInUseEntity.EnumEntityUseAction.ATTACK) || p.hasElytra())
+			if (useEntity.action != NPacketPlayInUseEntity.EnumEntityUseAction.ATTACK || p.hasElytra())
 				return;
 			ItemStack inHand = p.getItemInHand();
 			if (inHand != null && IGNORED_TYPE.contains(inHand.getType()))

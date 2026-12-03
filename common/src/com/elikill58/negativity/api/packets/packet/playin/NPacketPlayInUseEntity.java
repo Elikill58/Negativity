@@ -24,6 +24,14 @@ public class NPacketPlayInUseEntity implements NPacketPlayIn {
 	@Override
 	public void read(PacketSerializer serializer, Version version) {
 		this.entityId = serializer.readVarInt();
+		if (version.isNewerOrEquals(Version.V26_1)) {
+			// 26.1+ has no action: the attack is another packet (NPacketPlayInAttack) and
+			// both interactions are merged, with the clicked location always sent
+			this.action = EnumEntityUseAction.INTERACT;
+			this.hand = serializer.getEnum(Hand.class);
+			this.vector = serializer.readLpVec3();
+			return;
+		}
 		this.action = serializer.getEnum(EnumEntityUseAction.class);
 		if (this.action == EnumEntityUseAction.INTERACT_AT)
 			this.vector = new Vector(serializer.readFloat(), serializer.readFloat(), serializer.readFloat());

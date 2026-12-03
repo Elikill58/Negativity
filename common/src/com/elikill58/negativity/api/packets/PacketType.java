@@ -170,6 +170,11 @@ public interface PacketType {
 		ABILITIES,
 		ADVANCEMENTS,
 		ARM_ANIMATION(NPacketPlayInArmAnimation::new),
+		/**
+		 * Since MC 26.1 - Attack an entity. It was an action of {@link #USE_ENTITY} before, and it's
+		 * still decoded as a {@link #USE_ENTITY} packet with the attack action.
+		 */
+		ATTACK,
 		AUTO_RECIPE,
 		BEACON,
 		BEDIT,
@@ -240,10 +245,22 @@ public interface PacketType {
 		SET_COMMAND_BLOCK,
 		SET_COMMAND_MINECART,
 		SET_CREATIVE_SLOT(NPacketPlayInSetCreativeSlot::new),
+		/**
+		 * Since MC 26.1
+		 */
+		SET_GAME_RULE,
 		SET_JIGSAW,
 		SET_TEST_BLOCK,
 		SETTINGS(NPacketPlayInSettings::new),
 		SPECTATE,
+		/**
+		 * Only MC 26.1 - Replaced by {@link #SPECTATOR_ACTION}
+		 */
+		SPECTATE_ENTITY,
+		/**
+		 * Since MC 26.2
+		 */
+		SPECTATOR_ACTION,
 		SLOT_STATE_CHANGE,
 		STEER_VEHICLE(NPacketPlayInSteerVehicle::new),
 		STRUCT,
@@ -307,6 +324,10 @@ public interface PacketType {
 
 		ABILITIES,
 		ADVANCEMENTS,
+		/**
+		 * Since MC 26.3
+		 */
+		ADD_TRANSIENT_BLOCK,
 		ADD_VIBRATION_SIGNAL,
 		ANIMATION,
 		ATTACH_ENTITY,
@@ -381,6 +402,10 @@ public interface PacketType {
 		ENTITY_VELOCITY(NPacketPlayOutEntityVelocity::new),
 		EXPERIENCE,
 		EXPLOSION(NPacketPlayOutExplosion::new),
+		/**
+		 * Since MC 26.1
+		 */
+		GAME_RULE_VALUES,
 		GAME_STATE_CHANGE,
 		GAME_TEST_HIGHLIGHT,
 		HELD_ITEM_SLOT,
@@ -393,6 +418,10 @@ public interface PacketType {
 		LEVEL_CHUNK_LIGHT,
 		LOOK_AT,
 		LOGIN,
+		/**
+		 * Since MC 26.1
+		 */
+		LOW_DISK_SPACE_WARNING,
 		MAP,
 		MAP_CHUNK,
 		MAP_CHUNK_BULK,
@@ -411,6 +440,10 @@ public interface PacketType {
 		PLAYER_INFO_UPDATE,
 		PLAYER_LIST_HEADER_FOOTER,
 		POSITION(NPacketPlayOutPosition::new),
+		/**
+		 * Since MC 26.3
+		 */
+		POST_EFFECTS,
 		PROJECTILE_POWER,
 		RECIPES,
 		RECIPE_BOOK_ADD,
@@ -467,6 +500,10 @@ public interface PacketType {
 		START_CONFIGURATION,
 		STATISTIC,
 		STOP_SOUND,
+		/**
+		 * Since MC 26.3
+		 */
+		SWING_ANIMATION,
 		SYSTEM_CHAT,
 		TAB_COMPLETE,
 		TAB_LIST,

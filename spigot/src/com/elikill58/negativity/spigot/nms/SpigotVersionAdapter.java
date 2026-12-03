@@ -340,7 +340,12 @@ public abstract class SpigotVersionAdapter extends VersionAdapter<Player> {
 			case "v1_21_7":
 			case "v1_21_8":
 			case "v1_21_10":
-			case "v1_21_11": // all of them seems to have almost same options/config
+			case "v1_21_11":
+			case "v26_1":
+			case "v26_1_1":
+			case "v26_1_2":
+			case "v26_2":
+			case "v26_3": // all of them seems to have almost same options/config
 				return instance = new Spigot_1_21_R1();
 			default:
 				return instance = new Spigot_UnknowVersion(Adapter.getAdapter().getVersion());

@@ -17,6 +17,8 @@ import com.elikill58.negativity.api.location.Location;
 import com.elikill58.negativity.api.location.World;
 import com.elikill58.negativity.api.packets.PacketType;
 import com.elikill58.negativity.api.packets.packet.NPacket;
+import com.elikill58.negativity.api.packets.packet.playin.NPacketPlayInBlockDig;
+import com.elikill58.negativity.api.packets.packet.playin.NPacketPlayInBlockDig.DigAction;
 import com.elikill58.negativity.api.packets.packet.playin.NPacketPlayInFlying;
 import com.elikill58.negativity.api.packets.packet.playin.NPacketPlayInPong;
 import com.elikill58.negativity.api.packets.packet.playin.NPacketPlayInPositionLook;
@@ -97,7 +99,8 @@ public class PacketListener implements Listeners {
 			}
 			if(flying instanceof NPacketPlayInPositionLook)
 				np.isTeleporting = false;
-		} else
+		} else if (!(packet instanceof NPacketPlayInBlockDig) || ((NPacketPlayInBlockDig) packet).action != DigAction.CHANGE_DIRECTION)
+			// since 26.3, the client also tells when it changes the face of the block it's already digging: it's not a new dig
 			np.packets.put(type, np.packets.getOrDefault(type, 0) + 1);
 		if (type == PacketType.Client.KEEP_ALIVE || type == PacketType.Client.POSITION) {
 			np.isAttacking = false;

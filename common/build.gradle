@@ -16,6 +16,8 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.11.3")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.11.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.3")
+    // compileOnly for the plugin (given by the server), but packet tests read real buffers
+    testImplementation 'io.netty:netty-all:4.1.85.Final'
     implementation "org.yaml:snakeyaml:2.0"
     implementation "com.viaversion:opennbt:2.1"
     implementation "it.unimi.dsi:fastutil:8.5.6"
